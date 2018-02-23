@@ -17,9 +17,9 @@ The three fields that are required in `BaseUnityPlugin` are:
 ---
 ### Helper classes
 Currently, there are two helper classes:
-- `Logger` - This class handles all logging, either debug or not. By default, the Developer Console is the only plugin that is a dedicated output for this, showing all visible logs to the user as a message popup, and all non-visible logs hidden away in the console (F12).
-  - `Logger.Log(string message, bool visible)` is what you use to log something. The visible bool indicates whether or not the user should be directly shown the message, such as in a popup.
-  - `Logger.EntryLogged` is the event for a message being logged. You can add your own subscriber here, if you need to monitor the log.
+- `BepInLogger` - This class handles all logging, either debug or not. By default, the Developer Console is the only plugin that is a dedicated output for this, showing all visible logs to the user as a message popup, and all non-visible logs hidden away in the console (F12).
+  - `BepInLogger.Log(string message, bool visible)` is what you use to log something. The visible bool indicates whether or not the user should be directly shown the message, such as in a popup.
+  - `BepInLogger.EntryLogged` is the event for a message being logged. You can add your own subscriber here, if you need to monitor the log.
 
 - `Config` - This class handles persistent data, which can also be edited by the user manually. Currently subject to change, so please keep this in mind. The current standard is a global configuration file, where the keys are prefaced with an ID, such as `colorcorrector-saturationenabled`.
   - `Config.SaveOnConfigSet` is a property that determines if the config file should be saved on an entry being set, for convenience. The default is true. If you're about to write a large amount of values to the config, it may be the best option to disable this, write all your values, re-enable this and save manually.
