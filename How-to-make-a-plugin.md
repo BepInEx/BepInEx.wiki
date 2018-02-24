@@ -16,7 +16,6 @@ The three fields that are required in `BaseUnityPlugin` are:
 
 ---
 ### Helper classes
-Currently, there are two helper classes:
 - `BepInLogger` - This class handles all logging, either debug or not. By default, the Developer Console is the only plugin that is a dedicated output for this, showing all visible logs to the user as a message popup, and all non-visible logs hidden away in the console (F12).
   - `BepInLogger.Log(string message, bool visible)` is what you use to log something. The visible bool indicates whether or not the user should be directly shown the message, such as in a popup.
   - `BepInLogger.EntryLogged` is the event for a message being logged. You can add your own subscriber here, if you need to monitor the log.
@@ -28,10 +27,13 @@ Currently, there are two helper classes:
   - `Config.GetEntry(string key, string defaultValue) returns the value of the key if the entry in the config is found, otherwise returns the default value.
   - `Config.SetEntry(string key, string value) sets the key to the specified value in the config.
 
+- `Chainloader` - This class is used for initializing the framework, but also contains a useful helper method:
+  - `Chainloader.IsIDLoaded(string ID)` allows you to check for if a plugin with a specific ID has been loaded into the game. You **MUST** use `void Start()` as your entrypoint however, not all plugins are guaranteed to have been loaded if you use `void Awake()` or the constructor.
+
 ---
 ### Tips
 
-- Your entry point is your constructor. If you need to set anything up before anything is done, you do it all there.
+- Your entry point depends on if you rely on other plugins. If you rely on another plugin and need to use `Chainloader.IsIDLoaded(string ID)`, you're pretty much required to use `void Start()` as your entry point. However, if you are independant and do not rely on another plugin, you can use `void Awake()` or even the constructor.
 - Make sure to disable `Copy Local` in your references for certain references to avoid clutter.
   - You would want to disable it for references to assemblies that are already included in the base game (Assembly-CSharp.dll, UnityEngine.dll etc.) and for references that are already are part of the plugin (BepInEx.dll, 0Harmony.dll [unless you need a certain version, that's another issue of it's own]).
 - Also set your build directory to your BepInEx folder inside your koikatsu folder, so that you don't have to copy it manually every time you build it.
