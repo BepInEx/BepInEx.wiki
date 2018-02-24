@@ -1,7 +1,7 @@
 ### If you are installing on a fresh game
 
 1. You need to extract the .zip to your base Koikatsu folder. It should look like this:
-![windows explorer example](https://a.safe.moe/y7r9Z.PNG)
+![windows explorer example](https://a.safe.moe/f1fEC.png)
 2. Run the `BepInEx.Patcher.exe`. If it closes without writing anything on the console, then you're good to go.
 
 ### If you are updating the patcher from BepInEx v1.0 or greater
