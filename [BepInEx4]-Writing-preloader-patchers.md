@@ -12,7 +12,7 @@ Feature | Preload-time patcher | Runtime patcher
 **Used library** | Mono.Cecil | Harmony
 **Used contract** | Written in a separate DLL, uses a special contract | Written in plug-in DLL, uses Harmony's API
 **Application time** | Applied on raw assemblies before the game initializes | Applied on assemblies already loaded in memory
-**Can apply hooks?** | Yes | Yes
+**Can apply hooks** | Yes | Yes
 **Can modify method IL** | Yes | Yes
 **Can modify field/method propeties** | Everything | Partially
 **Can add new classes, methods and fields** | Yes | No
