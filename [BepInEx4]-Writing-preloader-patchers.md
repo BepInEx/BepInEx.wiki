@@ -17,6 +17,8 @@ Feature | Preload-time patcher | Runtime patcher
 **Can modify field/method propeties** | Everything | Partially
 **Can add new classes, methods and fields** | Yes | No
 
+Thus, use preload-time patchers only if you must modify the structure of the assembly. For hooking methods use Harmony.
+
 > **WARNING**
 >
 > Preloader-time patching comes with its own caveats! Refer to the [noted below for more information](#notes-and-tips).
