@@ -60,6 +60,52 @@ public static class Patcher
 }
 ```
 
+### Specifying target DLLs
+
+To specify which assemblies are to be patched, create a `public static IEnumerable<string> TargetDLLs` getter property.  
+
+Note that `TargetDLLs` is enumerated during *patching*, not before. That means the following enumerator is valid:
+
+```csharp
+public static IEnumerable<string> TargetDLLs => GetDLLs();
+
+public static IEnumerable<string> GetDLLs()
+{
+    // Do something before patching
+
+    yield return "Assembly-CSharp.dll";
+
+    // Do something after Assembly-CSharp has been patched
+
+    yield return "UnityEngine.dll";
+
+    // Do something before patching is done
+}
+```
+
+### Patch method
+
+A valid patcher method has **one** of the following signatures:
+
+```csharp
+public static void Patch(AssemblyDefinition assembly);
+public static void Patch(ref AssemblyDefinition assembly);
+```
+
+In the latter case, the *reference* to the AssemblyDefinition is passed. That means it is possible to fully swap an assembly for a different one.
+
+### Patcher initialiser and finaliser
+
+In addition, the patchers are allowed to have the following methods:
+
+```csharp
+// Called before patching occurs
+public static void Initialize();
+
+// Called after current patcher is done
+public static void Finish();
+```
+
 ### Logging
 
 BepInEx allows to either use the Standard Output (provided through `Console` class) or -- more fittingly -- the methods provided by [`System.Diagnostics.Trace`](https://msdn.microsoft.com/en-us/library/system.diagnostics.trace(v=vs.110).aspx) class.
@@ -74,7 +120,7 @@ Build the project as a separate DLL from the plug-in. Place the DLL in `BepInEx/
 
 * **Do not reference any DLLs that you will want to patch!** Doing so will load them into memory prematurely, which will make patching impossible!
 * **Do not mix plug-in DLL with patcher DLL!** Plugins often reference assemblies that must be patched, which will cause the assemblies to be loaded prematurely.
-* `TargetDLLs` is evaluated before any patching occurs. You can use the getter to do some pre-patcher work (i.e. read a configuration file, load helper DLLs). 
+* Because `TargetDLLs` is iterated only once, you can do initialization work there (i.e. reading a configuration file).
     Note that you don't have to specify the target DLLs on compile time:
     ```csharp
     public static IEnumerable<string> TargetDLLs 
