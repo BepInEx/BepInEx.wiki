@@ -5,7 +5,7 @@ Assuming you already know your way around Visual Studio and C#, this is the basi
 1. You need to create a .NET framework class library. You need to select .NET 3.5, or change it to that after you've created the project.
 2. Then you need to reference the main BepInEx library. This is where your helper classes are (`Logger` and `Config`), and most importantly your base class.
 3. In your new plugin class, you want to inherit `BepInEx.BaseUnityPlugin` (and specify the `[BepInPlugin]` attribute), so the injector can detect your plugin. This behaves exactly the same as a MonoBehaviour except with some extra fields for plugin management, so if you want to subscribe to an event, you have to declare the method manually. [Unity reference material](https://docs.unity3d.com/ScriptReference/MonoBehaviour.html)
-4. Then, your plugin gets loaded on game launch if it's placed in the `BepInEx` folder in your main Koikatsu folder.
+4. Then, your plugin gets loaded on game launch if it's placed in the `BepInEx` folder in your main game folder.
 
 ---
 ### BaseUnityPlugin
@@ -25,8 +25,8 @@ BaseUnityPlugin doesn't have anything you can override by itself, but you need t
 ---
 ### Helper classes
 - `BepInLogger` - This class handles all logging, either debug or not. By default, the Developer Console is the only plugin that is a dedicated output for this, showing all visible logs to the user as a message popup, and all non-visible logs hidden away in the console (F12).
-  - `BepInLogger.Log(string message, bool visible)` is what you use to log something. The visible bool indicates whether or not the user should be directly shown the message, such as in a popup.
-  - `BepInLogger.EntryLogged` is the event for a message being logged. You can add your own subscriber here, if you need to monitor the log.
+  - `Logger.Log(LogLevel level, object message)` is what you use to log something. The level indicates the severity of the logged event, while the message is what textual content will be logged. Internally it gets converted to string via `message.ToString()` so you can use that to your advantage when logging things like exceptions.
+  - `Logger.EntryLogged` is the event for a message being logged. You can add your own subscriber here, if you need to monitor the log.
 
 - `Config` - This class handles persistent data, which can also be edited by the user manually. Currently subject to change, so please keep this in mind. The current standard is a global configuration file, where the keys are prefaced with an ID, such as `colorcorrector-saturationenabled`.
   - `Config.SaveOnConfigSet` is a property that determines if the config file should be saved on an entry being set, for convenience. The default is true. If you're about to write a large amount of values to the config, it may be the best option to disable this, write all your values, re-enable this and save manually.
@@ -41,4 +41,3 @@ BaseUnityPlugin doesn't have anything you can override by itself, but you need t
 - It is generally better to use `void Awake()` or `void Start()` as your entry point, as using the constructor could potentially cause adverse effects (such as if an exception occurs), since the constructor is in a `grey zone` as it's not handled by Unity. However, it's fine for things that need to be done as early as possible and have very little chance of causing exceptions (such as installing hooks).
 - Make sure to disable `Copy Local` in your references for certain references to avoid clutter.
   - You would want to disable it for references to assemblies that are already included in the base game (Assembly-CSharp.dll, UnityEngine.dll etc.) and for references that are already are part of the plugin (BepInEx.dll, 0Harmony.dll [unless you need a certain version, that's another issue of it's own]).
-- Also set your build directory to your BepInEx folder inside your koikatsu folder, so that you don't have to copy it manually every time you build it.
