@@ -3,6 +3,8 @@
 As of version 4.0, BepInEx allows to write *preload-time patchers* that modify assemblies before the game loads them.  
 While most plug-ins can use Harmony to do runtime patching, using preload-time patchers provides more fine control over how the assembly is patched.
 
+Due to the nature of these type of plugins that modify raw assemblies, it is recommended that you use Harmony wherever possible as two plugins that modify the same part of the program will have a much better chance of being compatible as Harmony plugins rather than patcher plugins.
+
 ## Difference from runtime patchers
 
 Because preload-time patchers are run *before* the assemblies are loaded into memory, the patchers have more fine-grained control over how to modify the assemblies.
@@ -32,7 +34,7 @@ Assuming you know how to use an IDE of your choice, you will need to
 
 * Create an assembly (DLL) project targeting .NET 3.5
 * Remove references to all unused imports
-* Add a reference to Mono.Cecil (you can get it on NuGet, for instance)
+* Add a reference to Mono.Cecil 0.10 (you can get it on NuGet, for instance, or use the one prepackaged with BepInEx)
 * Add one or more patcher classes (example below)
 
 ### Patcher contract
@@ -72,15 +74,15 @@ public static IEnumerable<string> TargetDLLs => GetDLLs();
 
 public static IEnumerable<string> GetDLLs()
 {
-    // Do something before patching
+    // Do something before patching Assembly-CSharp.dll
 
     yield return "Assembly-CSharp.dll";
 
-    // Do something after Assembly-CSharp has been patched
+    // Do something after Assembly-CSharp has been patched, and before UnityEngine.dll has been patched
 
     yield return "UnityEngine.dll";
 
-    // Do something before patching is done
+    // Do something after patching is done
 }
 ```
 
