@@ -13,7 +13,7 @@ To migrate from a previous version of BepInEx, do the following:
     * `UnityInjector.dll`
     * `Mono.Cecil.dll`
     * `Sybaris.Loader.dll`
-    * `COM3D2.UnityInjector.Patcher` (or other Sybaris patchers)
+    * `COM3D2.UnityInjector.Patcher` (and other UnityInjector patchers)
     * `opengl32.dll`
 2. [Install BepInEx 4 normally](./%5BBepInEx4%5D-Installation#installation)
 3. Download and install [UnityInjectorLoader](https://github.com/BepInEx/BepInEx.UnityInjectorLoader/releases) and [SybarisLoader](https://github.com/BepInEx/BepInEx.SybarisLoader.Patcher/releases) to enable UnityInjector and Sybaris compatibility
