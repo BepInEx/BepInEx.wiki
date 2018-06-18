@@ -15,7 +15,7 @@ For upgrading guide, refer to [BepInEx wiki](https://github.com/BepInEx/BepInEx/
 1. Download the latest BepInEx from [releases page](https://github.com/BepInEx/BepInEx/releases).
 2. Extract the contents of the archive into the game's root folder
 3. If the game's executable is 32-bit version, replace `winhttp.dll` with the one in `x86` folder.
-4. Run the game once
+4. Run the game once to let BepInEx create configuration files and folders
 5. Install plug-ins and patchers into `BepInEx` folder
 6. Configure BepInEx with `BepInEx/config.ini`
 
