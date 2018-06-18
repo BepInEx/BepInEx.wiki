@@ -8,7 +8,7 @@ BepInEx requires a game using Unity that uses Mono runtime (i.e. has `mono.dll`)
 
 ## Upgrading from previous versions
 
-For upgrading guide, refer to [BepInEx wiki](https://github.com/BepInEx/BepInEx/wiki).
+For upgrading guide, refer to the [migration guide](./Migration).
 
 ## Installation
 
