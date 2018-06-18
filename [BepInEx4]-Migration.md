@@ -11,7 +11,7 @@ To migrate from a previous version of BepInEx, do the following:
 1. Delete **all occurences* of the following DLLs in the game's folder:
     * `ExIni.dll`
     * `UnityInjector.dll`
-    * `Mono.Cecil.dll` (and other DLLs starting with `Mono.Cecil`)
+    * `Mono.Cecil.dll`
     * `Sybaris.Loader.dll`
     * `COM3D2.UnityInjector.Patcher` (or other Sybaris patchers)
     * `opengl32.dll`
