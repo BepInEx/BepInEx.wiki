@@ -4,7 +4,8 @@ To migrate from a previous version of BepInEx, do the following:
 
 1. Delete `UnityEngine.dll`, `0Harmony.dll` and `BepInEx.dll` from the `Managed` folder
 2. Rename `UnityEngine.dll.bak` to `UnityEngine.dll`
-3. [Install BepInEx 4 normally](./Installation#installation)
+3. Delete `BepInEx.Patcher.exe` from the game's root folder.
+4. [Install BepInEx 4 normally](./Installation#installation)
 
 **NOTE:** Check **all** `Managed` folders contained in the game folder. BepInEx 3 creates the aforementioned files for each valid Unity executable it finds, which means that you may have to repeat this process multiple times.
 
