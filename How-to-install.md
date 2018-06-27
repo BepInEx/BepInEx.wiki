@@ -1,1 +1,1 @@
-## Migrated to [Installation](./Installation)
+## Migrated to [Installation](./Installation) and [Migration](./Migration)
