@@ -3,7 +3,7 @@
 As of version 4.0, BepInEx allows to write *preload-time patchers* that modify assemblies before the game loads them.  
 While most plug-ins can use Harmony to do runtime patching, using preload-time patchers provides more fine control over how the assembly is patched.
 
-Due to the nature of these type of plugins that modify raw assemblies, it is recommended that *you use Harmony wherever possible* as two plugins that modify the same part of the program will have a much better chance of being compatible as Harmony plugins rather than patcher plugins.
+Due to the nature of these type of plugins that modify raw assemblies, it is recommended that *you use Harmony wherever possible* because Harmony makes sure all patches are compatible with each other.
 
 ## Difference from runtime patchers
 
