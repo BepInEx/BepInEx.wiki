@@ -3,7 +3,7 @@
 As of version 4.0, BepInEx allows to write *preload-time patchers* that modify assemblies before the game loads them.  
 While most plug-ins can use Harmony to do runtime patching, using preload-time patchers provides more fine control over how the assembly is patched.
 
-Due to the nature of these type of plugins that modify raw assemblies, it is recommended that *you use Harmony wherever possible* because Harmony makes sure all patches are compatible with each other.
+It is still recommended that *you use Harmony wherever possible* because Harmony makes sure all patches are compatible with each other. Use Mono.Cecil only if something cannot be done by Harmony (more info below).
 
 ## Difference from runtime patchers
 
@@ -14,8 +14,8 @@ Feature | Preload-time patcher | Runtime patcher
 **Used library** | Mono.Cecil | Harmony
 **Used contract** | Written in a separate DLL, uses a special contract | Written in plug-in DLL, uses Harmony's API
 **Application time** | Applied on raw assemblies before the game initializes | Applied on assemblies already loaded in memory
-**Can apply hooks** | Yes | Yes
-**Can modify method IL** | Yes | Yes
+**Can apply hooks** | Yes | Yes, as long as the target is not inlined by JIT
+**Can rewrite methods' IL** | Yes | Yes
 **Can modify field/method propeties** | Everything | Partially
 **Can add new classes, methods and fields** | Yes | No
 **Can replace assemblies** | Yes | No
