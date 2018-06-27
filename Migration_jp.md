@@ -4,7 +4,7 @@
 
 1. ファイルの削除 `UnityEngine.dll`、`0Harmony.dll`、`BepInEx.dll`（`\*_Data\Managed`フォルダから）
 2. ファイル名の変更 `UnityEngine.dll.bak`を`UnityEngine.dll`にリネーム
-3. ファイルの削除 `BepInEx.Patcher.exe`（ゲームのルートフォルダから）
+3. **ファイルの削除 `BepInEx.Patcher.exe`（ゲームのルートフォルダから）**
 4. [BepInEx 4を通常の方法でインストール](./Installation_jp#インストール)
 
 **注意:** ゲームフォルダに含まれる **全ての** `\*_Data\Managed`フォルダをチェックすること. BepInEx 3は有効なUnityの実行ファイル毎に前述のファイルを生成しており、そのため何度か同様の作業を行わなければならないかもしれません。
