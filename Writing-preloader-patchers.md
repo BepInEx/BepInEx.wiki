@@ -24,7 +24,7 @@ Thus, use preload-time patchers only if you must modify the structure of the ass
 
 > **WARNING**
 >
-> Preloader-time patching comes with its own caveats! Refer to the [noted below for more information](#notes-and-tips).
+> Preloader-time patching comes with its own caveats! Refer to the [notes below for more information](#notes-and-tips).
 
 ## Writing a patcher
 
@@ -123,7 +123,7 @@ Build the project as a separate DLL from the plug-in. Place the DLL in `BepInEx/
 
 * **Do not reference any DLLs that you will want to patch!** Doing so will load them into memory prematurely, which will make patching impossible!
 * **Do not mix plug-in DLL with patcher DLL!** Plugins often reference assemblies that must be patched, which will cause the assemblies to be loaded prematurely.
-* You cannot patch `mscorlib.dll`. In addition,the following assemblies cannot be patched or replaced (BepInEx 4.0): `System.dll`, `System.Core.dll`.
+* You cannot patch `mscorlib.dll`. In addition,the following assemblies cannot be patched or replaced (BepInEx 4.0): `System.dll`, `System.Core.dll`. Use Harmony to apply patches to them instead.
 * Because `TargetDLLs` is iterated only once, you can do initialization work there (i.e. reading a configuration file).
     Note that you don't have to specify the target DLLs on compile time:
     ```csharp
