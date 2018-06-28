@@ -4,7 +4,7 @@
 * [**How to install**](./Installation)  
 * [**How to upgrade**](./Migration)
 * [**BepInExについて**](./Installation_jp)
-* [**以前のバージョンのBepInExからの移行**](./Migration_jp)
+* [**移行ガイド**](./Migration_jp)
 
 
 ### For developers
