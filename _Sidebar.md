@@ -12,3 +12,4 @@
 * [**Making plug-ins**](./How-to-make-a-regular-plugin)  
 * [**Making preloader patchers**](./Writing-preloader-patchers)
 * [**Building BepInEx from source**](./Building)
+* [**Debugging plugins with dnSpy**](./dnSpy-Debugging)
