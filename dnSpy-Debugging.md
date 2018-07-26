@@ -2,6 +2,10 @@
 
 Due to the in-memory patching introduced in BepInEx 4.0, it is not possible to use dnSpy to debug plugins with the base installation of BepInEx. Instead, the developers must use the modified `BepInEx.Patcher.exe`.
 
+> **NOTE**  
+> The dnSpy-compatible BepInEx patcher does not support in-memory preloader patchers!  
+> Thus, you can only debug normal plug-ins.
+
 ### Setting up BepInEx
 
 Currently, the new `BepinEx.Patcher.exe` not available as a prebuilt binary. The developers must build the patcher from source manually.
@@ -31,3 +35,15 @@ To set up BepInEx to work with dnSpy debugger, do the following:
 6. Select `Unity` as the Debug engine, select the game's EXE (not the launcher) and press OK to start debugging
 
 If everything worked correctly, dnSpy will not time out in 30 seconds (or in whatever timeout time you configured) and will break on any breakpoint you set.
+
+### Reverting back to original BepInEx
+
+When you don't want to debug anymore, you can revert back to the original game installation as follows:
+
+1. Restore `mono.dll` to the original version
+2. From every `Managed` folder found in the game's root (or its subfolders), remove `BepInEx.Bootstrap.dll` and restore `UnityEngine.dll.bak`
+3. Edit `doorstop_config.ini` as follows:
+  
+    ```ini
+    enabled=true
+    ```
