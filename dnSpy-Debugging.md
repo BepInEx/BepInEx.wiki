@@ -17,7 +17,7 @@ To set up BepInEx to work with dnSpy debugger, do the following:
     * `BepInEx.Bootstrap`
     * `BepInEx.Patcher`
 2. Place fresh `BepInEx.dll`, `0Harmony.dll` and `Mono.Cecil.dll` to `<Game Root>/BepInEx/core`
-3. Place `BepInEx.Patcher.dll` into the game's root folder
+3. Place `BepInEx.Patcher.exe` into the game's root folder
 4. Run `BepInEx.Patcher.exe`. This will patch game's `UnityEngine.dll` and place `BepInEx.Bootstrap.dll` into the game's `Managed` folder.
 5. Modify `doorstop_config.ini` as follows: 
 
