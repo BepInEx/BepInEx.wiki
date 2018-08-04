@@ -6,7 +6,8 @@ To migrate from a previous version of BepInEx, do the following:
   - **IMPORTANT:** Check **all** game folders for their respective `Managed` folders. BepInEx 3 creates the aforementioned files for each valid Unity executable it finds, which means that you may have to repeat this process multiple times.
 2. Rename `UnityEngine.dll.bak` to `UnityEngine.dll`
 3. **Delete `BepInEx.Patcher.exe` from the game's root folder.**
-4. [Install BepInEx 4 normally](./Installation#installation)
+4. Delete your `config.ini` file in your BepInEx folder
+5. [Install BepInEx 4 normally](./Installation#installation)
 
 ## Migrating from Sybaris 2.x
 
