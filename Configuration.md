@@ -46,7 +46,7 @@ If enabled, BepInEx will create `preloader_xxx_xxx.log` on every game launch. Th
 
 If disabled, BepInEx will create the log only when an error occurs during preloader phase.
 
-#### `logger-displayer-levels`
+#### `logger-displayed-levels`
 **Default:** `Info`
 
 Specifies the maximum severity of the log message to be displayed in BepInEx's console.
