@@ -3,6 +3,7 @@
 ### For users  
 * [**How to install**](./Installation)  
 * [**How to upgrade**](./Migration)
+* [**Configuration**](./Configuration)
 
 ### ユーザー向け
 * [**インストール方法**](./Installation_jp)
