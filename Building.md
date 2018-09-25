@@ -8,6 +8,7 @@ To build BepInEx from source code, you will need
 
 * Visual Studio 2015 or newer ([Community version is free](https://visualstudio.microsoft.com/vs/community/))
 * core `UnityEngine.dll` (shipped with the game you build for)
+* [UnityDoorstop](https://github.com/NeighTools/UnityDoorstop) (only needed when injecting BepInEx into a game)
 
 ### Downloading
 
