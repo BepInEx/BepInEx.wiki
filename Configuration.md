@@ -16,7 +16,7 @@ Below is the listing of all BepInEx configuration options.
     - [`console-shiftjis`](#console-shiftjis)
     - [`preloader-logconsole`](#preloader-logconsole)
     - [`logger-displayed-levels`](#logger-displayed-levels)
-    - [`log-unity-messages`](#log-unity-messages)
+    - [`chainloader-log-unity-messages`](#chainloader-log-unity-messages)
 * [`Preloader` section](#preloader-section)
     - [`entrypoint-assembly`](#entrypoint-assembly)
     - [`entrypoint-type`](#entrypoint-type)
@@ -65,7 +65,7 @@ Possible values:
 
 Setting value with a higher level will also display messages with a lower level. 
 
-#### `log-unity-messages`
+#### `chainloader-log-unity-messages`
 **Default:** `false`
 
 If enabled, BepInEx will display log messages coming from Unity's own logger. This is useful if the game uses the Unity logger a lot.
