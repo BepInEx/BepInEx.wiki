@@ -15,7 +15,7 @@ To set up BepInEx to work with dnSpy debugger, do the following:
 1. Download the base BepInEx build and the BepInEx patcher (from [releases](https://github.com/BepInEx/BepInEx/releases), [Bleeding Edge builds](http://bepisbuilds.dyn.mk/bepinex_be)) or  [build them yourself](./Building).
 2. Install base BepInEx as per the [installation guide](https://github.com/BepInEx/BepInEx/wiki/Installation#installation).
 3. Place `BepInEx.Patcher.exe` into the game's root folder
-4. Run `BepInEx.Patcher.exe`. This will patch game's `UnityEngine.dll` and place `BepInEx.Bootstrap.dll` into the game's `Managed` folder.
+4. Run `BepInEx.Patcher.exe` (or `mono BepInEx.Patcher.exe` if you are on Linux/macOS). This will patch game's `UnityEngine.dll` and place `BepInEx.Bootstrap.dll` into the game's `Managed` folder.
 5. Modify `doorstop_config.ini` as follows: 
 
     ```ini
