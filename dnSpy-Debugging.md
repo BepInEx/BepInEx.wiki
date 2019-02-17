@@ -8,15 +8,12 @@ Due to the in-memory patching introduced in BepInEx 4.0, it is not possible to u
 
 ### Setting up BepInEx
 
-Currently, the new `BepinEx.Patcher.exe` not available as a prebuilt binary. The developers must build the patcher from source manually.
+The permanent assembly patcher for BepInEx is provided as a separate download in the [Bleeding Edge](http://bepisbuilds.dyn.mk/bepinex_be) builds. In order to use the dnSpy debugger functionality, you must apply the hardpatch to the game.
 
 To set up BepInEx to work with dnSpy debugger, do the following:
 
-1. [Build latest BepInEx from source](./Building). You must build the following projects:
-    * `BepInEx`
-    * `BepInEx.Bootstrap`
-    * `BepInEx.Patcher`
-2. Place fresh `BepInEx.dll`, `0Harmony.dll` and `Mono.Cecil.dll` to `<Game Root>/BepInEx/core`
+1. Download the base BepInEx build and the BepInEx patcher (from [releases](https://github.com/BepInEx/BepInEx/releases), [Bleeding Edge builds](http://bepisbuilds.dyn.mk/bepinex_be)) or  [build them yourself](./Building).
+2. Install base BepInEx as per the [installation guide](https://github.com/BepInEx/BepInEx/wiki/Installation#installation).
 3. Place `BepInEx.Patcher.exe` into the game's root folder
 4. Run `BepInEx.Patcher.exe`. This will patch game's `UnityEngine.dll` and place `BepInEx.Bootstrap.dll` into the game's `Managed` folder.
 5. Modify `doorstop_config.ini` as follows: 
