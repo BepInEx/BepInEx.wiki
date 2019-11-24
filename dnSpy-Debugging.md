@@ -1,5 +1,14 @@
-## Debugging with dnSpy
+## Debugging with dnSpy in BepInEx 5.x
+1. Download the latest version of [dnSpy](https://github.com/0xd4d/dnSpy/releases) and an appropritate version of Unity-debugging package
+2. From the downloaded Unity-debugging package, pick the modified mono dlls that correspond to the version of the game you want to debug and replace the game's original mono dlls with it
+3. Open dnSpy and open the plugin DLL (from `BepInEx/plugins` folder) you want to debug. Additionally, open game's own assemblies to debug (from `Managed` folder) and the game's .exe file
+4. Set up appropriate breakpoints
+5. Open `Debug > Start Debugging` dialogue
+6. Select `Unity` as the Debug engine, select the game's EXE (not the launcher) and press OK to start debugging
 
+If everything worked correctly, dnSpy will not time out in 30 seconds (or in whatever timeout time you configured) and will break on any breakpoint you set. You might need to try a couple of times to make it work if it times out.
+
+## Debugging with dnSpy in BepInEx 4.x
 Due to the in-memory patching introduced in BepInEx 4.0, it is not possible to use dnSpy to debug plugins with the base installation of BepInEx. Instead, the developers must use the modified `BepInEx.Patcher.exe`.
 
 > **NOTE**  
