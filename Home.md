@@ -1,6 +1,7 @@
-<p align="center">
-    <img src="https://avatars2.githubusercontent.com/u/39589027?s=256">
-</p>
+> ⚠️ **DOCS ARE MOVING**  
+> These docs are for BepInEx 4!  
+> Documentation is currently being updated for BepInEx 5.  
+> For the latest documentation, refer to [the new BepInEx docs page](https://bepinex.github.io/bepinex_docs/articles/index.html)
 
 Welcome to the BepInEx wiki!
 
