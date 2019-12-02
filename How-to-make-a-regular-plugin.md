@@ -1,3 +1,8 @@
+> ⚠️ **DOCS ARE MOVING** ⚠️  
+> These docs are for BepInEx 4 and thus might be out-of-date!  
+> Documentation is currently being updated for BepInEx 5.  
+> For the latest documentation, refer to [the new BepInEx docs page](https://bepinex.github.io/bepinex_docs/articles/dev_guide/plugin_tutorial/index.html).
+
 ## Plugin development
 
 Assuming you already know your way around Visual Studio and C#, this is the basics of making a plugin.
