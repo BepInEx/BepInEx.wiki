@@ -1,3 +1,9 @@
+> ⚠️ **DOCS ARE MOVING** ⚠️  
+> These docs are for BepInEx 4 and thus might be out-of-date!  
+> Documentation is currently being updated for BepInEx 5.  
+> For the latest documentation, refer to [the new BepInEx docs page](https://bepinex.github.io/bepinex_docs/articles/dev_guide/preloader_patchers.html).
+
+
 ## Preface
 
 As of version 4.0, BepInEx allows to write *preload-time patchers* that modify assemblies before the game loads them.  
