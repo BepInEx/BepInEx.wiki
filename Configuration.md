@@ -1,3 +1,8 @@
+> ⚠️ **DOCS ARE MOVING** ⚠️  
+> These docs are for BepInEx 4 and thus might be out-of-date!  
+> Documentation is currently being updated for BepInEx 5.  
+> For the latest documentation, refer to [the new BepInEx docs page](https://bepinex.github.io/bepinex_docs/articles/user_guide/configuration.html).
+
 ## Configuration file
 
 On its first launch, BepInEx creates `config.ini` file into `BepInEx` folder. This file is used to configure various aspects of BepInEx and the plug-ins.
