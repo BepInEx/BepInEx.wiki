@@ -1,3 +1,9 @@
+> ⚠️ **DOCS ARE MOVING** ⚠️  
+> These docs are for BepInEx 4 and thus might be out-of-date!  
+> Documentation is currently being updated for BepInEx 5.  
+> For the latest documentation, refer to [the new BepInEx docs page](https://bepinex.github.io/bepinex_docs/master/articles/advanced/debug.html).
+
+
 ## Debugging with dnSpy in BepInEx 5.x
 1. Download the latest version of [dnSpy](https://github.com/0xd4d/dnSpy/releases) and an appropritate version of Unity-debugging package
 2. From the downloaded Unity-debugging package, pick the modified mono dlls that correspond to the version of the game you want to debug and replace the game's original mono dlls with it
